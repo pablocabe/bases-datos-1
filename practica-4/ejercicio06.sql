@@ -17,8 +17,9 @@ CREATE PROCEDURE insert_appointments_per_patient()
 BEGIN
     DECLARE patient_id integer;
     DECLARE total_appointments integer;
+    DECLARE fin integer default 0;
     
-    DECLARE cursob CURSOR FOR
+    DECLARE cursorb CURSOR FOR
         SELECT 
             p.patient_id,
             COUNT(a.appointment_date) AS count_appointment,
@@ -28,6 +29,31 @@ BEGIN
         LEFT JOIN appointment AS a
         ON p.patient_id = a.patient_id
         GROUP BY p.patient_id;
+
+        DECLARE CONTINUE HANLDER FOR NOT FOUND SET fin = 1
+
+        DECLARE EXIT HANDLER FOR SQLEXCEPTION
+        BEGIN
+            ROLLBACK;
+        END;
+
+        START TRANSACTION;
+
+        DELETE FROM appointments_per_patient;
+
+        OPEN cursorb;
+
+        loop_cursorb: LOOP
+            FETCH cursorb INTO patient_id, total_appointments;
+            IF fin = 1 THEN
+                LEAVE loop_cursorb;
+            END IF;
+
+            INSERT INTO appointments_per_patient (patient_id, count_appointments, last_update, user)
+            VALUES (patient_id, total_appointments, NOW(), SUBSTRING_INDEX(USER(), '@', 1))
+        END LOOP;
+
+        CLOSE cursorb;
 
 END //
 
