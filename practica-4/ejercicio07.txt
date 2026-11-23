@@ -1,0 +1,24 @@
+7.​ Indique si las siguientes afirmaciones sobre triggers son verdaderas o falsas. Justifique las falsas.
+
+a.​ Un trigger se ejecuta únicamente cuando se inserta una fila en una tabla.
+
+Falso. Un disparador(trigger) es un objeto con nombre dentro de una base de datos,
+el cual se asocia con una tabla y se activa cuando ocurre en ésta una operación INSERT, UPDATE o DELETE.
+
+b.​ Un trigger puede ejecutarse antes o después de la operación,
+esto es definido automáticamente según el tipo de la operación (UPDATE, INSERT o DELETE)
+
+Falso. {BEFORE | AFTER} indica cuándo se activa el trigger, si es antes o después de la operación.
+
+c.​ Todo trigger debe asociarse a una tabla en concreto.
+
+Verdadero. Un trigger es un objeto de la BD que se asocia a una tabla y funciona como un disparador de una accion ante un evento.
+
+d.​ NEW y OLD son palabras clave que permiten acceder a los valores
+de las filas afectadas y se pueden usar ambos independientemente de la operación utilizada.
+
+Falso. NEW se usa en INSERT y UPDATE y OLD se usa en UPDATE y DELETE. No se pueden usar los dos "independientemente" de la operación.
+
+e.​ FOR EACH ROW en un trigger se usa para indicar que el trigger se ejecutará una vez por cada fila afectada por la operación.​
+
+Verdadero. Esa es la definición de FOR EACH ROW.
