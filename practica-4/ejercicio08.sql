@@ -13,18 +13,20 @@ CREATE TRIGGER update_appointment_after_insert
 AFTER INSERT ON appointment
 FOR EACH ROW
 BEGIN
+    DECLARE existing_count integer
     -- Si existe la fila del paciente en la tabla auxiliar, se actualiza
-    IF EXISTS (
-        SELECT 1
-        FROM APPOINTMENTS_PER_PATIENT
-        WHERE patient_id = NEW.patient_id
-    ) THEN
+    SELECT count_appointments INTO existing_count
+    FROM APPOINTMENTS_PER_PATIENT
+    WHERE patient_id = NEW.patient_id
+    LIMIT 1;
+
+    IF existing_count IS NOT NULL THEN
         UPDATE APPOINTMENTS_PER_PATIENT
-        SET count_appointments = count_appointments + 1,
+        SET count_appointments = count_appointments + 1, // anomalias = anomalias + if (new.limite = T,1,0)
             -- Mati hizo:
             -- count_appointments = (SELECT COUNT(*) FROM appointment a WHERE a.patient_id = NEW.patient_id),
             last_update = NOW(),
-            user = SUBSTRING_INDEX(USER(), '@', 1)
+            user = CURRENT_USER()
         WHERE patient_id = NEW.patient_id;
     -- Si no existe la fila del paciente en la tabla auxiliar
     ELSE

@@ -24,7 +24,6 @@ BEGIN
 
     INSERT INTO appointment (patient_id, appointment_date, appointment_duration, contact_phone)
     VALUES (patient_id, appointment_date, appointment_duration, contact_phone);
-    -- observations, payment_card quedan en NULL automáticamente?
 
     INSERT INTO medical_review (patient_id, appointment_date, doctor_id)
     VALUES (patient_id, appointment_date, doctor_id);

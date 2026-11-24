@@ -11,10 +11,10 @@ WHERE dp.doctor_id is NULL;
 utiliza la vista generada pero de otra forma */
 
 SELECT p.patient_name
-FROM patient AS p
+FROM patient p
 WHERE NOT EXISTS (
     SELECT 1
-    FROM doctors_per_patients AS dp
+    FROM doctors_per_patients dp
     WHERE dp.patient_id = p.patient_id
 );
 
