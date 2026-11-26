@@ -7,6 +7,6 @@ BEGIN
     UPDATE usuario
     SET puntaje = puntaje + 5
     WHERE #usuario = NEW.#usuario;
-END; //
+END //
 
 DELIMITER ;
