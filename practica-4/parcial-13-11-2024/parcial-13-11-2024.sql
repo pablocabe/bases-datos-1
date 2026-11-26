@@ -25,6 +25,12 @@ BEGIN
     INSERT INTO perito(#perito, nombre_perito, apellido_perito)
     VALUES(perito, nombre_perito, apellido_perito);
 
+    -- Registro el perito solo si todavía no existe
+    -- IF NOT EXISTS (SELECT 1 FROM perito WHERE perito = p_perito) THEN
+    --    INSERT INTO perito (perito, nombre_perito, apellido_perito)
+    --    VALUES (p_perito, p_nombre_perito, p_apellido_perito);
+    -- END IF;
+
     INSERT INTO peritaje(fecha_peritaje, #perito, #siniestro, evaluacion)
     VALUES(fecha_actual, perito, ultimo_id, evaluacion);
 
