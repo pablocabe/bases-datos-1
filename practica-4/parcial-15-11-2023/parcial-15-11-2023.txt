@@ -1,0 +1,5 @@
+- Abstracción y simplificación de consultas complejas: usar una vista para ocultar la complejidad
+de consultas frecuentes (joins, agregaciones, filtros) y presentar una tabla virtual fácil de usar.
+
+- Seguridad / control de acceso a los datos: usar una vista para exponer solo
+las columnas o filas permitidas a ciertos usuarios, restringiendo el acceso a datos sensibles.
