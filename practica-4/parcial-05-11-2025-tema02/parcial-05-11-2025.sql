@@ -18,6 +18,6 @@ BEGIN
     SET stock_unidades = stock_unidades + cantidad
     WHERE id_bodega = NEW.id_bodega AND id_producto = NEW.id_producto;
     
-END;
+END //
 
 DELIMITER ;
