@@ -5,7 +5,7 @@ Prácticas resueltas y parciales de Bases de Datos 1 (2026).
 > 
 > En la práctica de Normalización arrastré dos errores:
 > - Cuando existen dos claves candidatas hay que subrayar ambas en las particiones, nunca lo contemplé.
-> - Al finalizar el proceso de normalización, cuando se indican las particiones resultantes en 4FN, hay que mencionar a las particiones que se encuentran en 4FN porque no tienen DMs no triviales.
+> - Al finalizar el proceso de normalización, cuando se indican las particiones resultantes en 4FN, hay que mencionar las particiones que se encuentran en 4FN porque no tienen DMs no triviales.
 
 ### 📂 Estructura
 Este repositorio está dividido en los siguientes módulos:
@@ -18,5 +18,5 @@ Este repositorio está dividido en los siguientes módulos:
 * [Práctica y parciales de Visualización](./practica-5/): Ejercicios resueltos del quinto módulo.
 
 #### 📄 Explicaciones
-* [Explicaciones prácticas](./explicaciones-practicas/): clases prácticas.
-* [Explicaciones teóricas](./explicaciones-teoricas/): clases teóricas.
+* [Explicaciones prácticas](./explicaciones-practicas/): Clases prácticas.
+* [Explicaciones teóricas](./explicaciones-teoricas/): Clases teóricas.
